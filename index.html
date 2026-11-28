@@ -1,209 +1,42 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-MX">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FÍSICA_MEC2A | AulaActiva Ingeniería UTSOE</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
-    .blueprint-bg {
-      background-color: #0b132b;
-      background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: white; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acceso a las materias, los materiales y las actividades del Aula Virtual de Ingeniería.">
+<title>Aula Virtual de Ingeniería</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#152f4c;background:#f1f5f9}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#10243a;color:#fff;padding:1rem max(1.25rem,calc((100% - 66rem)/2));font-weight:700}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem) 1rem}
+section{background:linear-gradient(120deg,#152f4c,#154d62);color:#fff;padding:clamp(1.5rem,6vw,4rem);border-radius:1.25rem}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:.5rem 0 1rem;letter-spacing:-.04em}
+p{line-height:1.6;max-width:57ch}
+.teacher{color:#ade7da;font-weight:700}
+.description{color:#e2f0f7}
+a{display:inline-block;margin-top:.75rem;background:#e7f5f2;color:#103a3e;font-weight:750;padding:.8rem 1.15rem;border-radius:.65rem;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #ade7da;outline-offset:4px}
+aside{margin-top:1.2rem;background:#fff;border:1px solid #d8e3ee;border-radius:1rem;padding:1.2rem clamp(1.2rem,4vw,2rem)}
+h2{font-size:1.15rem;margin:0}
+aside p{margin:.4rem 0 0}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- PANTALLA DE ACCESO (LOGIN) -->
-  <div id="login-screen" class="min-h-screen blueprint-bg flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <div class="blueprint-bg p-6 text-white border-b border-slate-800">
-        <div class="flex justify-between items-center mb-3">
-          <span class="px-3 py-1 bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold rounded-full tracking-wider">
-            UTSOE • AULAACTIVA INGENIERÍA
-          </span>
-          <span id="login-term-badge" class="text-xs text-sky-300 font-semibold">Cuatrimestre 2026-2027</span>
-        </div>
-        <h1 id="login-course-title" class="text-2xl font-extrabold tracking-tight">FÍSICA_MEC2A</h1>
-        <p id="login-course-subtitle" class="text-slate-300 text-sm mt-1">Laboratorio Digital Interactivo y Retos Paramétricos</p>
-        <p class="text-xs text-slate-400 mt-3">Docente: <strong id="login-teacher-name" class="text-white">Mtro. Miguel Ángel Ferrer Almaraz</strong></p>
-      </div>
-
-      <!-- FORMULARIO ESTUDIANTE -->
-      <form id="form-student" action="javascript:void(0)" onsubmit="return handleStudentLogin(event)" class="p-6 space-y-4">
-        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 text-xs text-sky-900 leading-relaxed">
-          Ingresa tu nombre, matrícula y el <strong>Código del Curso</strong> proporcionado en clase para desbloquear los simuladores y generar tus retos individualizados.
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre completo del estudiante *</label>
-          <input id="inp-student-name" type="text" required placeholder="Ej. Ana Sofía Ramírez López" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Matrícula / ID *</label>
-            <input id="inp-student-id" type="text" required placeholder="Ej. 25301092" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Código del curso *</label>
-            <input id="inp-course-code" type="text" required placeholder="Código de grupo" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-sky-500 outline-none" />
-          </div>
-        </div>
-        <p id="student-login-error" class="hidden text-xs font-semibold text-rose-600">Código de curso incorrecto. Verifica con tu docente.</p>
-        <button type="submit" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm shadow-md transition">
-          Entrar al Entorno Interactivo →
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ENTORNO PRINCIPAL DEL CURSO -->
-  <div id="app-shell" class="hidden flex-1 flex flex-col">
-    <header class="blueprint-bg text-white border-b border-slate-800 sticky top-0 z-30 no-print">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center font-extrabold text-slate-950">AA</div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="hdr-course-code-title" class="font-extrabold text-base tracking-tight">FÍSICA_MEC2A</span>
-              <span id="hdr-access-code" class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-sky-300 text-xs font-mono rounded">Código: gh7oahcb</span>
-            </div>
-            <p id="hdr-teacher-subtitle" class="text-xs text-slate-400">Mtro. Miguel Ángel Ferrer Almaraz • UTSOE</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <div class="bg-slate-900/90 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs">
-            <span id="hdr-user-name" class="font-semibold text-slate-200 max-w-[150px] truncate">Estudiante</span>
-            <span id="hdr-progress-text" class="text-sky-400 font-bold">0% (0/4)</span>
-          </div>
-          <button type="button" onclick="openCertificateModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow transition">
-            ✓ Comprobante
-          </button>
-          <button type="button" onclick="logout()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition">
-            Salir
-          </button>
-        </div>
-      </div>
-
-      <nav class="bg-slate-950/70 border-t border-slate-800/80">
-        <div id="nav-tabs-container" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold"></div>
-      </nav>
-    </header>
-
-    <main id="main-content" class="max-w-7xl w-full mx-auto px-4 py-6 flex-1"></main>
-  </div>
-
-  <!-- MODAL COMPROBANTE / FOLIO -->
-  <div id="cert-modal" class="hidden fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-white max-w-xl w-full rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <div class="blueprint-bg p-5 text-white flex justify-between items-center">
-        <div>
-          <span class="text-xs text-sky-300 font-bold uppercase tracking-wider">Constancia de Desempeño Digital</span>
-          <h3 id="cert-course-title" class="text-lg font-extrabold">FÍSICA_MEC2A</h3>
-        </div>
-        <button type="button" onclick="closeCertificateModal()" class="text-slate-300 hover:text-white text-xl font-bold no-print">×</button>
-      </div>
-      <div class="p-6 space-y-4 text-sm">
-        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div>
-            <p class="text-xs text-slate-500">Estudiante</p>
-            <p id="cert-student-name" class="font-bold text-slate-900">-</p>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500">Matrícula / ID</p>
-            <p id="cert-student-id" class="font-bold text-slate-900">-</p>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500">Avance de Retos</p>
-            <p id="cert-progress" class="font-bold text-emerald-700">0 / 4 Completados</p>
-          </div>
-          <div>
-            <p class="text-xs text-slate-500">Folio Único de Validación</p>
-            <p id="cert-folio" class="font-mono font-bold text-sky-700">UTSOE-0000</p>
-          </div>
-        </div>
-        <div id="cert-units-breakdown" class="space-y-2 text-xs"></div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 no-print">
-          <button type="button" onclick="window.print()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs">
-            🖨️ Imprimir / Guardar PDF
-          </button>
-          <button type="button" onclick="closeCertificateModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">
-            Cerrar
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DATOS DEL CURSO -->
-  <script id="course-data-store" type="application/json">
-  {
-    "courseCodeTitle": "FÍSICA_MEC2A",
-    "subtitle": "Laboratorio Digital Interactivo y Retos Paramétricos",
-    "teacherName": "Mtro. Miguel Ángel Ferrer Almaraz",
-    "institution": "UTSOE",
-    "term": "Cuatrimestre 2026-2027",
-    "accessCode": "gh7oahcb",
-    "purpose": "El estudiante interpretará fenómenos físicos que representan un proceso, así como el comportamiento de fenómenos eléctricos y magnéticos, con base en la metodología científica y las leyes y teorías de la física, para determinar su comportamiento.",
-    "youtubeUrl": "https://www.youtube.com/embed/9x9sS1b1N0E",
-    "resources": [
-      { "label": "Planeación de la Asignatura (OneDrive / PDF)", "url": "https://utsoeedu-my.sharepoint.com" },
-      { "label": "Buzón de Entrega de Evidencias (OneDrive)", "url": "https://utsoeedu-my.sharepoint.com" },
-      { "label": "Calculadoras de Física (Calcuvio)", "url": "https://www.calcuvio.com/" },
-      { "label": "Simuladores PhET Colorado", "url": "https://phet.colorado.edu/es/simulations/filter?subjects=physics" }
-    ],
-    "units": [
-      {
-        "id": "u1",
-        "shortTitle": "I. Estática",
-        "moduleLabel": "MÓDULO 1",
-        "hours": "24 Horas (10 T / 14 P)",
-        "title": "Unidad I. Estática",
-        "color": "bg-slate-900",
-        "topics": [
-          "Sistemas de unidades y conversión vector-escalar",
-          "1ra Ley de Newton y Diagramas de Cuerpo Libre (DCL)",
-          "Equilibrio traslacional y rotacional en 2D y 3D",
-          "Momentos de torsión y determinación de centroides"
-        ],
-        "promptTemplate": "Una viga horizontal homogénea de longitud L = {A} m soporta una carga puntual vertical hacia abajo de F = {B} N en su extremo libre. Calcula la magnitud del momento de torsión respecto al empotramiento en N·m.",
-        "formula": "A * B",
-        "unitLabel": "N·m",
-        "paramA": { "name": "Longitud L (m)", "min": 2, "max": 8 },
-        "paramB": { "name": "Fuerza F (N)", "min": 150, "max": 600 }
-      },
-      {
-        "id": "u2",
-        "shortTitle": "II. Cinemática",
-        "moduleLabel": "MÓDULO 2",
-        "hours": "16 Horas (6 T / 10 P)",
-        "title": "Unidad II. Cinemática",
-        "color": "bg-blue-900",
-        "topics": [
-          "Movimiento Rectilíneo Uniforme (MRU) y Acelerado (MRUA)",
-          "Caída libre y tiro vertical bajo gravedad constante",
-          "Tiro parabólico y análisis de trayectorias",
-          "Movimiento circular uniforme y aceleración centrípeta"
-        ],
-        "promptTemplate": "Un móvil parte del reposo con aceleración constante a = {A} m/s² durante un intervalo de tiempo t = {B} s. Determina la distancia total recorrida en metros.",
-        "formula": "0.5 * A * B * B",
-        "unitLabel": "m",
-        "paramA": { "name": "Aceleración a (m/s²)", "min": 2, "max": 6 },
-        "paramB": { "name": "Tiempo t (s)", "min": 4, "max": 12 }
-      },
-      {
-        "id": "u3",
-        "shortTitle": "III. Dinámica",
-        "moduleLabel": "MÓDULO 3",
-        "hours": "28 Horas (8 T / 12 P)",
-        "title": "Unidad III. Dinámica",
-        "color": "bg-emerald-900",
-        "topics": [
-          "2
+<body>
+<header>Ingeniería · UTSOE</header>
+<main>
+<section aria-labelledby="titulo">
+<h1 id="titulo">Aula Virtual de Ingeniería</h1>
+<p class="teacher">Mtro. Miguel Ángel Ferrer Almaraz</p>
+<p class="description">Consulta los materiales, el temario y la planeación de tu materia. Revisa las actividades y entrega tus trabajos en el aula.</p>
+<a href="https://aula-fisica-mec2a.atomicjelly10.chatgpt.site/">Entrar a Mis materias</a>
+</section>
+<aside aria-labelledby="acceso">
+<h2>Acceso para alumnos</h2>
+<p>Inicia sesión en ChatGPT con el correo autorizado por tu docente. Si es tu primera vez, inscríbete con el código de tu grupo.</p>
+</aside>
+</main>
+</body>
+</html>
